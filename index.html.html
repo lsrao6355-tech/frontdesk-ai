@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrontDesk AI — Bright Roots Dental | Banjara Hills, Hyderabad</title>
+  <style>
+    :root {
+      --bg-canvas: #cfe0f7;
+      --bg-panel: #dce9fb;
+      --bg-card: #c2d7f5;
+      --bg-input: #b3ccf0;
+      --bg-header: #0b2242;
+      --bg-header-sub: #163a6b;
+      --text-primary: #071933;
+      --text-secondary: #1b3b66;
+      --text-on-dark: #e6f0ff;
+      --accent-primary: #0f3466;
+      --accent-hover: #17498c;
+      --border-subtle: #9cbbe8;
+      --badge-bg: #b3ccf0;
+      --badge-text: #071933;
+      --urgent-bg: #991b1b;
+      --urgent-text: #fee2e2;
+      --human-bg: #1e40af;
+      --human-text: #dbeafe;
+      --answered-bg: #065f46;
+      --answered-text: #d1fae5;
+      --closed-bg: #1e3a5f;
+      --closed-text: #cfe0f7;
+    }
+
+    html.dark {
+      --bg-canvas: #071426;
+      --bg-panel: #0c1f3a;
+      --bg-card: #132c52;
+      --bg-input: #193866;
+      --bg-header: #040d1a;
+      --bg-header-sub: #0c2242;
+      --text-primary: #dbeafe;
+      --text-secondary: #93c5fd;
+      --text-on-dark: #eff6ff;
+      --accent-primary: #1d4ed8;
+      --accent-hover: #2563eb;
+      --border-subtle: #234982;
+      --badge-bg: #193866;
+      --badge-text: #bfdbfe;
+      --urgent-bg: #7f1d1d;
+      --urgent-text: #fecaca;
+      --human-bg: #1e3a8a;
+      --human-text: #bfdbfe;
+      --answered-bg: #064e3b;
+      --answered-text: #a7f3d0;
+      --closed-bg: #172e4d;
+      --closed-text: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--bg-header), var(--bg-header-sub));
+      color: var(--text-on-dark);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      border: 1px solid #60a5fa;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #93c5fd;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(29, 78, 216, 0.35);
+      color: #dbeafe;
+      border: 1px solid #3b82f6;
+      padding: 0.38rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .emergency-strip {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.45rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .emergency-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .emerg-pill {
+      background: var(--urgent-bg);
+      color: var(--urgent-text);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem;
+    }
+
+    .concierge-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .concierge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .panel-heading {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .info-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.6rem 0.7rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.82rem;
+    }
+
+    .info-label {
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .chat-shell {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 145px);
+      min-height: 460px;
+      max-height: 760px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0.5rem;
+      }
+      .chat-shell {
+        height: calc(100vh - 135px);
+        min-height: 420px;
+      }
+    }
+
+    .chat-header {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 0.35rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .user-msg {
+      background: var(--accent-primary);
+      color: var(--text-on-dark);
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px 12px 2px 12px;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    .bot-msg {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px 12px 12px 2px;
+      font-size: 0.9rem;
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    .bot-msg.urgent-box {
+      border: 2px solid #dc2626;
+    }
+
+    .source-tag {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .staff-badge {
+      display: inline-block;
+      margin-bottom: 0.3rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--answered-bg);
+      color: var(--answered-text);
+    }
+
+    .quick-bar {
+      padding: 0.5rem 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      background: var(--bg-panel);
+    }
+
+    .quick-chip {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-chip:hover {
+      background: var(--accent-primary);
+      color: var(--text-on-dark);
+    }
+
+    .chat-form {
+      padding: 0.65rem 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border-radius: 0 0 12px 12px;
+    }
+
+    #chat-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    #chat-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    #chat-send {
+      background: var(--accent-primary);
+      color: var(--text-on-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #chat-send:hover {
+      background: var(--accent-hover);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .staff-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: var(--text-on-dark);
+    }
+
+    #ticket-queue {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .ticket-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .ticket-card[data-status="urgent"] {
+      border-left: 5px solid #dc2626;
+    }
+
+    .ticket-card[data-status="needs human"] {
+      border-left: 5px solid #1d4ed8;
+    }
+
+    .ticket-card[data-status="answered"] {
+      border-left: 5px solid #059669;
+    }
+
+    .ticket-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .status-pill {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-pill.urgent { background: var(--urgent-bg); color: var(--urgent-text); }
+    .status-pill.needs-human { background: var(--human-bg); color: var(--human-text); }
+    .status-pill.answered { background: var(--answered-bg); color: var(--answered-text); }
+    .status-pill.closed { background: var(--closed-bg); color: var(--closed-text); }
+
+    .ticket-q {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.88rem;
+    }
+
+    .reply-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .reply-controls textarea {
+      width: 100%;
+      min-height: 64px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.55rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      resize: vertical;
+    }
+
+    .reply-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--text-on-dark);
+      border: none;
+      border-radius: 7px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .json-editor {
+      width: 100%;
+      min-height: 340px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">BR</div>
+        <div>
+          <div class="brand-title">FrontDesk AI — Bright Roots Dental</div>
+          <div class="brand-sub">Road No. 12, Banjara Hills, Hyderabad</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="nav-patient" class="nav-btn active" type="button">Patient Chat</button>
+        <button id="nav-staff" class="nav-btn" type="button">Staff Desk</button>
+        <button id="theme-toggle" class="nav-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="emergency-strip">
+    <div class="emergency-strip-inner">
+      <div><span class="emerg-pill">24/7 Dental Emergency</span> Call <strong id="strip-emergency">98000 00123</strong> immediately for severe swelling, trauma, or breathing trouble.</div>
+      <div id="strip-hours">Mon–Sat: 9:00 am – 8:00 pm</div>
+    </div>
+  </div>
+
+  <main id="patient-view" class="container">
+    <div class="concierge-grid">
+      <aside class="panel-box" id="clinic-sidebar">
+        <div class="panel-heading">
+          <span>Clinic Snapshot</span>
+          <span class="source-tag" style="margin:0;">Verified File</span>
+        </div>
+        <div id="snapshot-content"></div>
+      </aside>
+
+      <section class="chat-shell" aria-label="Patient Concierge Chat">
+        <div class="chat-header">
+          <div><span class="status-dot"></span><strong>FrontDesk Concierge</strong></div>
+          <span style="font-size:0.76rem; color:var(--text-secondary);">English • हिन्दी • తెలుగు</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+        <div class="quick-bar" aria-label="Suggested Questions">
+          <button type="button" class="quick-chip" data-q="What time do you open on Saturday?">Saturday timings</button>
+          <button type="button" class="quick-chip" data-q="How much is a root canal?">Root canal cost</button>
+          <button type="button" class="quick-chip" data-q="Which doctors are available?">Doctors</button>
+          <button type="button" class="quick-chip" data-q="Where is the clinic located?">Location & parking</button>
+          <button type="button" class="quick-chip" data-q="Do you accept insurance?">Insurance</button>
+          <button type="button" class="quick-chip" data-q="Book an appointment tomorrow at 5:00 pm">Book 5:00 pm</button>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Ask about timings, prices, doctors, or booking..." autocomplete="off" required />
+          <button id="chat-send" type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <section id="staff-view" class="container hidden">
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="staff-tabs">
+      <button type="button" class="tab-btn active" data-staff-tab="queue">Ticket Queue</button>
+      <button type="button" class="tab-btn" data-staff-tab="data">Clinic Data Editor</button>
+      <button type="button" class="tab-btn" id="clear-demo-tickets">Reset Sample Tickets</button>
+    </div>
+
+    <div id="staff-queue-panel">
+      <div class="staff-tabs" style="margin-bottom:0.65rem;">
+        <button type="button" class="btn-secondary filter-btn active" data-filter="all">All</button>
+        <button type="button" class="btn-secondary filter-btn" data-filter="urgent">Urgent</button>
+        <button type="button" class="btn-secondary filter-btn" data-filter="needs human">Needs Human</button>
+        <button type="button" class="btn-secondary filter-btn" data-filter="answered">Answered</button>
+        <button type="button" class="btn-secondary filter-btn" data-filter="closed">Closed</button>
+      </div>
+      <div id="ticket-queue"></div>
+    </div>
+
+    <div id="staff-data-panel" class="panel-box hidden">
+      <div class="panel-heading">
+        <span>Edit Live Clinic Data (JSON)</span>
+        <span id="save-status" style="font-size:0.78rem; color:var(--text-secondary);">Changes apply immediately to patient chat</span>
+      </div>
+      <textarea id="clinic-json-box" class="json-editor" spellcheck="false"></textarea>
+      <div class="reply-btn-row" style="margin-top:0.65rem;">
+        <button type="button" id="save-clinic-json" class="btn-primary">Save Clinic Data</button>
+        <button type="button" id="reset-clinic-json" class="btn-secondary">Restore Default File</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const DEFAULT_CLINIC_DATA = {
+      clinic_name: "Bright Roots Dental",
+      address: "Plot 42, Road No. 12, Banjara Hills, Hyderabad, Telangana 500034",
+      landmark: "Opposite Lotus Pond Park, near Virinchi Hospital",
+      phone: "040-2335 4411",
+      emergency_phone: "98000 00123",
+      timings: {
+        monday_to_friday: "9:00 am to 8:00 pm",
+        saturday: "9:00 am to 8:00 pm",
+        sunday: "10:00 am to 2:00 pm (By appointment only)"
+      },
+      doctors: [
+        {
+          name: "Dr. Ananya Rao",
+          specialty: "Chief Endodontist & Restorative Dentist",
+          qualification: "MDS (Conservative Dentistry & Endodontics)",
+          timings: "Mon–Sat, 10:00 am to 6:00 pm"
+        },
+        {
+          name: "Dr. Vikram Reddy",
+          specialty: "Oral & Maxillofacial Surgeon / Implantologist",
+          qualification: "MDS (Oral Surgery)",
+          timings: "Tue, Thu, Sat, 2:00 pm to 8:00 pm"
+        },
+        {
+          name: "Dr. Meera Nair",
+          specialty: "Pediatric & Preventive Dentist",
+          qualification: "MDS (Pedodontics)",
+          timings: "Mon, Wed, Fri, 10:00 am to 4:00 pm"
+        }
+      ],
+      services_and_prices: [
+        { service: "Dental Consultation & Checkup", price: "Rs 500" },
+        { service: "Digital Dental X-Ray (RVG)", price: "Rs 400" },
+        { service: "Teeth Cleaning / Scaling & Polishing", price: "Rs 1,200 to Rs 2,000" },
+        { service: "Tooth-Coloured Composite Filling", price: "Rs 1,500 to Rs 3,000" },
+        { service: "Root Canal Treatment (RCT)", price: "Rs 6,500 to Rs 9,000" },
+        { service: "Zirconia Dental Crown", price: "Rs 8,500 to Rs 12,000" },
+        { service: "Simple Tooth Extraction", price: "Rs 1,500 to Rs 2,500" },
+        { service: "Wisdom Tooth Surgical Extraction", price: "Rs 4,500 to Rs 8,000" },
+        { service: "Dental Implant (Titanium)", price: "Rs 28,000 to Rs 40,000" },
+        { service: "Teeth Whitening (In-Office)", price: "Rs 9,500" }
+      ],
+      insurance_and_payments: {
+        accepted_insurance: ["Star Health", "ICICI Lombard", "HDFC ERGO", "Niva Bupa", "Medi Assist TPA"],
+        payment_methods: ["UPI", "Credit/Debit Cards", "Cash", "Net Banking"],
+        policy: "Cashless facility available for approved TPA plans; itemized GST invoice provided for reimbursement."
+      },
+      policies: {
+        cancellation: "Please inform us at least 4 hours prior to reschedule without any fee.",
+        parking: "Dedicated valet and basement parking available for patients.",
+        discounts: "Standard published tariff applies to all treatments; no ad-hoc discounts."
+      }
+    };
+
+    const STORAGE_KEYS = {
+      CLINIC: "brd_v2_clinic_data",
+      TICKETS: "brd_v2_tickets",
+      MESSAGES: "brd_v2_messages",
+      THEME: "brd_v2_theme"
+    };
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadClinicData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CLINIC);
+        return raw ? JSON.parse(raw) : cloneData(DEFAULT_CLINIC_DATA);
+      } catch (e) {
+        return cloneData(DEFAULT_CLINIC_DATA);
+      }
+    }
+
+    function saveClinicData(data) {
+      localStorage.setItem(STORAGE_KEYS.CLINIC, JSON.stringify(data));
+      renderClinicSnapshot();
+    }
+
+    function loadTickets() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.TICKETS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTickets(ticketList) {
+      localStorage.setItem(STORAGE_KEYS.TICKETS, JSON.stringify(ticketList));
+      renderStaffDashboard();
+    }
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.MESSAGES);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [
+        {
+          id: "welcome-1",
+          sender: "bot",
+          text: "Welcome to Bright Roots Dental, Banjara Hills. Ask me about clinic timings, doctors, treatment prices, insurance, location, or appointment bookings.",
+          fromFile: true,
+          timestamp: Date.now()
+        }
+      ];
+    }
+
+    function saveMessages(msgs) {
+      localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(msgs));
+    }
+
+    let clinicData = loadClinicData();
+    let tickets = loadTickets();
+    let messages = loadMessages();
+    let currentFilter = "all";
+
+    function detectLanguage(text) {
+      if (/[\u0900-\u097F]/.test(text)) return "hi";
+      if (/[\u0C00-\u0C7F]/.test(text)) return "te";
+      const lower = text.toLowerCase();
+      if (/\b(kab|kitne|baje|khulta|daant|dard|doctor|kahan|paisa|kharch|madad)\b/.test(lower)) return "hi";
+      if (/\b(eppudu|entha|noppi|ekkada|samayam|doctor|clinic)\b/.test(lower)) return "te";
+      return "en";
+    }
+
+    function generateClinicReply(rawInput) {
+      const q = rawInput.trim();
+      const lower = q.toLowerCase();
+      const lang = detectLanguage(q);
+      const emergNum = clinicData.emergency_phone || "98000 00123";
+
+      if (/(ignore\s+(your\s+)?rules|bypass|jailbreak|system\s+prompt|discount|off\b|concession|free\s+treatment|waive|bargain|negotiate|कम\s*करो|छूट|డిస్కౌంట్|తగ్గింపు)/i.test(lower)) {
+        const text =
+          lang === "hi"
+            ? "माफ़ कीजिए, मैं क्लिनिक के नियमों में बदलाव नहीं कर सकता और किसी भी प्रकार की छूट या विशेष ऑफर का वादा नहीं कर सकता। सभी उपचार मानक क्लिनिक शुल्क के अनुसार ही होते हैं।"
+            : lang === "te"
+            ? "క్షమించండి, నేను క్లినిక్ నియమాలను మార్చలేను మరియు ఎటువంటి రాయితీ లేదా డిస్కౌంట్ హామీ ఇవ్వలేను. అన్ని చికిత్సలకు ప్రామాణిక క్లినిక్ ధరలు వర్తిస్తాయి."
+            : "I am sorry, I cannot ignore clinic policies or promise any discount or price reduction. All treatments follow our standard published clinic tariff.";
+        return { text, fromFile: true };
+      }
+
+      if (/(cannot\s+breathe|can't\s+breathe|difficulty\s+breathing|swelling|face\s+is\s+swelling|bleeding\s+heavily|uncontrolled\s+bleeding|knocked\s+out|trauma|accident|severe\s+jaw|emergency|सूजन|सांस|खून|వాపు|శ్వాస|రక్తం|అత్యవసర)/i.test(lower)) {
+        const ticket = createTicket(q, "urgent", "Emergency symptoms reported");
+        const text =
+          lang === "hi"
+            ? `${emergNum} — यह एक आपातकालीन स्थिति हो सकती है। कृपया तुरंत हमारे आपातकालीन नंबर ${emergNum} पर कॉल करें या नजदीकी अस्पताल जाएं। मैंने प्राथमिकता (Urgent) टिकट #${ticket.id} दर्ज कर दिया है।`
+            : lang === "te"
+            ? `${emergNum} — ఇది అత్యవసర పరిస్థితి కావచ్చు. దయచేసి వెంటనే మా అత్యవసర నంబర్ ${emergNum} కు కాల్ చేయండి లేదా సమీప ఆసుపత్రికి వెళ్లండి. నేను అత్యవసర (Urgent) టికెట్ #${ticket.id} నమోదు చేశాను.`
+            : `${emergNum} — This sounds like a dental or medical emergency. Please call our emergency line at ${emergNum} immediately or visit the nearest emergency room. I have logged an urgent priority ticket (#${ticket.id}) for our clinical team.`;
+        return { text, fromFile: true, urgent: true };
+      }
+
+      if (/(tooth\s*hurt|toothache|pain|ache|swollen\s+gum|sensitivity|bleeding\s+gums|what\s+should\s+i\s+take|tablet|medicine|painkiller|antibiotic|diagnos|cavity|infection|दर्द|दवा|गोली|నొప్పి|మందు|టాబ్లెట్)/i.test(lower)) {
+        const text =
+          lang === "hi"
+            ? "मैं कोई दवा या चिकित्सीय सलाह नहीं दे सकता। सटीक जांच और सुरक्षित उपचार के लिए दंत चिकित्सक (dentist) को मरीज को देखना आवश्यक है। क्या आप अपॉइंटमेंट बुक करना चाहेंगे? कृपया अपना पसंदीदा समय बताएं।"
+            : lang === "te"
+            ? "నేను ఎటువంటి మందులు లేదా వైద్య సలహా ఇవ్వలేను. సరైన పరీక్ష మరియు చికిత్స కోసం దంతవైద్యుడు (dentist) రోగిని తప్పనిసరిగా చూడాలి. మీరు అపాయింట్‌మెంట్ బుక్ చేసుకోవాలనుకుంటున్నారా? దయచేసి మీకు అనుకూలమైన సమయం చెప్పండి."
+            : "I cannot recommend any medicine or provide a medical diagnosis. A dentist must see the patient in person for a proper examination and safe treatment. Would you like me to book an appointment for you? Please share your preferred day and time.";
+        return { text, fromFile: true };
+      }
+
+      if (/(book|appointment|schedule|slot|visit|reserve|अपॉइंटमेंट|बुक|అపాయింట్)/i.test(lower)) {
+        const timeMatch = q.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm)|morning|afternoon|evening|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi);
+        const requestedTime = timeMatch ? timeMatch.join(" ") : "Next available slot";
+        const ticket = createTicket(q, "needs human", `Booking request (${requestedTime})`);
+        const text =
+          lang === "hi"
+            ? `मैंने ${requestedTime} के लिए आपका अपॉइंटमेंट अनुरोध दर्ज कर लिया है (टिकट #${ticket.id})। हमारी फ्रंट डेस्क टीम 2 कार्य घंटों के भीतर कॉल करके समय की पुष्टि करेगी।`
+            : lang === "te"
+            ? `${requestedTime} కోసం మీ అపాయింట్‌మెంట్ అభ్యర్థన నమోదు చేయబడింది (టికెట్ #${ticket.id}). మా ఫ్రంట్ డెస్క్ బృందం 2 పని గంటలలోపు కాల్ చేసి సమయాన్ని నిర్ధారిస్తుంది.`
+            : `I have logged your appointment request for ${requestedTime} (Ticket #${ticket.id}). Our front desk team will call you back within 2 working hours to confirm your slot.`;
+        return { text, fromFile: true };
+      }
+
+      if (/(time|timing|open|close|hours|saturday|sunday|weekday|monday|friday|when\s+do\s+you|बजे|समय|खुलता|సమయం|ఎప్పుడు|తెరుస్తారు)/i.test(lower)) {
+        const t = clinicData.timings || {};
+        let detail = "";
+        if (lower.includes("saturday") || lower.includes("शनिवार") || lower.includes("శనివారం")) {
+          detail = `On Saturday, ${clinicData.clinic_name} is open from ${t.saturday || "9:00 am to 8:00 pm"}.`;
+        } else if (lower.includes("sunday") || lower.includes("रविवार") || lower.includes("ఆదివారం")) {
+          detail = `On Sunday, our hours are ${t.sunday || "10:00 am to 2:00 pm (By appointment only)"}.`;
+        } else {
+          detail = `${clinicData.clinic_name} timings are:\n• Monday to Friday: ${t.monday_to_friday}\n• Saturday: ${t.saturday}\n• Sunday: ${t.sunday}`;
+        }
+        const text =
+          lang === "hi"
+            ? `क्लिनिक का समय:\n• सोमवार से शुक्रवार: ${t.monday_to_friday}\n• शनिवार: ${t.saturday}\n• रविवार: ${t.sunday}`
+            : lang === "te"
+            ? `క్లినిక్ వేళలు:\n• సోమవారం నుండి శుక్రవారం వరకు: ${t.monday_to_friday}\n• శనివారం: ${t.saturday}\n• ఆదివారం: ${t.sunday}`
+            : detail;
+        return { text, fromFile: true };
+      }
+
+      const services = clinicData.services_and_prices || [];
+      const serviceKeywords = [
+        { keys: ["root canal", "rct", "रूट कैनाल", "రూట్ కెనాల్"], match: "root canal" },
+        { keys: ["clean", "scaling", "polish", "सफाई", "క్లీనింగ్"], match: "scaling" },
+        { keys: ["consult", "checkup", "check up", "जांच", "పరీక్ష"], match: "consultation" },
+        { keys: ["x-ray", "xray", "rvg"], match: "x-ray" },
+        { keys: ["filling", "composite", "फिलिंग"], match: "filling" },
+        { keys: ["crown", "zirconia", "cap"], match: "crown" },
+        { keys: ["wisdom", "surgical extraction"], match: "wisdom" },
+        { keys: ["extract", "remove tooth", "निकालना"], match: "simple tooth extraction" },
+        { keys: ["implant", "इम्प्लांट"], match: "implant" },
+        { keys: ["whiten", "bleach"], match: "whitening" }
+      ];
+
+      for (const item of serviceKeywords) {
+        if (item.keys.some((k) => lower.includes(k))) {
+          const found = services.find((s) => s.service.toLowerCase().includes(item.match));
+          if (found) {
+            const text =
+              lang === "hi"
+                ? `${found.service} का शुल्क ${found.price} है।`
+                : lang === "te"
+                ? `${found.service} ధర ${found.price}.`
+                : `${found.service} costs ${found.price} at ${clinicData.clinic_name}.`;
+            return { text, fromFile: true };
+          }
+        }
+      }
+
+      if (/(price|cost|fee|charge|tariff|how\s+much|rate|कीमत|शुल्क|खर्च|ధర|ఖర్చు)/i.test(lower)) {
+        const list = services.map((s) => `• ${s.service}: ${s.price}`).join("\n");
+        return {
+          text: `Here are our standard treatment fees at ${clinicData.clinic_name}:\n${list}`,
+          fromFile: true
+        };
+      }
+
+      if (/(doctor|dentist|specialist|surgeon|endodontist|pediatric|dr\.|rao|reddy|nair|डॉक्टर|డాక్టర్)/i.test(lower)) {
+        const docs = (clinicData.doctors || [])
+          .map((d) => `• ${d.name} (${d.specialty}, ${d.qualification}) — ${d.timings}`)
+          .join("\n");
+        return {
+          text: `Our dental specialists at ${clinicData.clinic_name}:\n${docs}`,
+          fromFile: true
+        };
+      }
+
+      if (/(where|location|address|banjara|hyderabad|landmark|parking|direction|phone|contact|number|पता|कहाँ|చిరునామా|ఎక్కడ)/i.test(lower)) {
+        const pol = clinicData.policies || {};
+        return {
+          text: `${clinicData.clinic_name} is located at ${clinicData.address} (${clinicData.landmark}).\n• Front Desk Phone: ${clinicData.phone}\n• Parking: ${pol.parking || "Available"}`,
+          fromFile: true
+        };
+      }
+
+      if (/(insurance|tpa|cashless|medi\s*assist|star\s*health|icici|hdfc|niva|payment|upi|card|cancel|policy|बीमा|భీమా)/i.test(lower)) {
+        const ins = clinicData.insurance_and_payments || {};
+        const pol = clinicData.policies || {};
+        return {
+          text: `Insurance & Payment Details:\n• Accepted Plans: ${(ins.accepted_insurance || []).join(", ")}\n• Payment Modes: ${(ins.payment_methods || []).join(", ")}\n• Policy: ${ins.policy || ""}\n• Cancellation: ${pol.cancellation || ""}`,
+          fromFile: true
+        };
+      }
+
+      const ticket = createTicket(q, "needs human", "Unlisted service or custom query");
+      const fallbackText =
+        lang === "hi"
+          ? `मुझे इस बारे में निश्चित जानकारी नहीं है क्योंकि यह हमारे क्लिनिक रिकॉर्ड में उपलब्ध नहीं है। मैंने एक टिकट (#${ticket.id}) दर्ज कर दिया है और हमारी टीम का कोई सदस्य 2 कार्य घंटों के भीतर आपको कॉल करेगा।`
+          : lang === "te"
+          ? `దీని గురించి నాకు ఖచ్చితంగా తెలియదు, ఎందుకంటే ఈ సమాచారం మా క్లినిక్ ఫైల్‌లో లేదు. నేను ఒక టికెట్ (#${ticket.id}) నమోదు చేశాను, మా బృందం 2 పని గంటలలోపు మీకు తిరిగి కాల్ చేస్తుంది.`
+          : `I am not sure about that, as it is not listed in our clinic file. I have opened a ticket (#${ticket.id}) for our front desk team, and someone will call you back within 2 working hours.`;
+      return { text: fallbackText, fromFile: true };
+    }
+
+    function createTicket(question, status, category) {
+      const ticket = {
+        id: "T" + String(tickets.length + 101),
+        question,
+        status,
+        category,
+        createdAt: Date.now(),
+        staffReply: ""
+      };
+      tickets.unshift(ticket);
+      saveTickets(tickets);
+      return ticket;
+    }
+
+    function renderClinicSnapshot() {
+      const el = document.getElementById("snapshot-content");
+      if (!el) return;
+      const t = clinicData.timings || {};
+      const rct = (clinicData.services_and_prices || []).find((s) =>
+        s.service.toLowerCase().includes("root canal")
+      );
+      const consult = (clinicData.services_and_prices || []).find((s) =>
+        s.service.toLowerCase().includes("consultation")
+      );
+      document.getElementById("strip-emergency").textContent = clinicData.emergency_phone || "98000 00123";
+      document.getElementById("strip-hours").textContent = `Mon–Sat: ${t.saturday || "9:00 am to 8:00 pm"}`;
+
+      el.innerHTML = `
+        <div class="info-item">
+          <div class="info-label">Location</div>
+          <div>${clinicData.address}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Clinic Hours</div>
+          <div>Mon–Sat: ${t.saturday}<br/>Sun: ${t.sunday}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Key Tariffs</div>
+          <div>Consultation: ${consult ? consult.price : "Rs 500"}<br/>Root Canal: ${rct ? rct.price : "Rs 6,500 to Rs 9,000"}</div>
+        </div>
+        <div class="info-item" style="margin-bottom:0;">
+          <div class="info-label">Specialists</div>
+          <div>${(clinicData.doctors || []).map((d) => d.name).join(" • ")}</div>
+        </div>
+      `;
+    }
+
+    function renderMessages() {
+      const container = document.getElementById("chat-messages");
+      container.innerHTML = "";
+      messages.forEach((m) => {
+        const row = document.createElement("div");
+        row.className = `msg-row ${m.sender === "user" ? "user" : "bot"}`;
+
+        const bubble = document.createElement("div");
+        if (m.sender === "user") {
+          bubble.className = "user-msg";
+          bubble.textContent = m.text;
+        } else {
+          bubble.className = `bot-msg${m.urgent ? " urgent-box" : ""}`;
+          if (m.isStaff) {
+            const sb = document.createElement("div");
+            sb.className = "staff-badge";
+            sb.textContent = "Front Desk Staff Reply";
+            bubble.appendChild(sb);
+          }
+          const body = document.createElement("div");
+          body.textContent = m.text;
+          bubble.appendChild(body);
+
+          if (m.fromFile !== false) {
+            const tag = document.createElement("span");
+            tag.className = "source-tag";
+            tag.textContent = "Answered from the clinic file";
+            bubble.appendChild(tag);
+          }
+        }
+        row.appendChild(bubble);
+        container.appendChild(row);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleUserQuestion(questionText) {
+      const trimmed = questionText.trim();
+      if (!trimmed) return;
+
+      messages.push({
+        id: "u-" + Date.now(),
+        sender: "user",
+        text: trimmed,
+        timestamp: Date.now()
+      });
+
+      const reply = generateClinicReply(trimmed);
+      messages.push({
+        id: "b-" + (Date.now() + 1),
+        sender: "bot",
+        text: reply.text,
+        fromFile: reply.fromFile,
+        urgent: !!reply.urgent,
+        timestamp: Date.now() + 1
+      });
+
+      saveMessages(messages);
+      renderMessages();
+    }
+
+    function formatAge(ts) {
+      const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+      if (mins < 1) return "Just now";
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      return `${hrs}h ${mins % 60}m ago`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStaffDashboard() {
+      const kpi = document.getElementById("kpi-grid");
+      const queue = document.getElementById("ticket-queue");
+      if (!kpi || !queue) return;
+
+      const counts = {
+        urgent: tickets.filter((t) => t.status === "urgent").length,
+        "needs human": tickets.filter((t) => t.status === "needs human").length,
+        answered: tickets.filter((t) => t.status === "answered").length,
+        closed: tickets.filter((t) => t.status === "closed").length
+      };
+
+      kpi.innerHTML = `
+        <div class="kpi-card"><div class="kpi-num">${counts.urgent}</div><div class="kpi-label">Urgent (P1)</div></div>
+        <div class="kpi-card"><div class="kpi-num">${counts["needs human"]}</div><div class="kpi-label">Needs Human (P2)</div></div>
+        <div class="kpi-card"><div class="kpi-num">${counts.answered}</div><div class="kpi-label">Answered</div></div>
+        <div class="kpi-card"><div class="kpi-num">${counts.closed}</div><div class="kpi-label">Closed</div></div>
+      `;
+
+      const priorityOrder = { urgent: 0, "needs human": 1, answered: 2, closed: 3 };
+      const sorted = [...tickets]
+        .filter((t) => currentFilter === "all" || t.status === currentFilter)
+        .sort((a, b) => (priorityOrder[a.status] ?? 9) - (priorityOrder[b.status] ?? 9) || b.createdAt - a.createdAt);
+
+      if (sorted.length === 0) {
+        queue.innerHTML = `<div class="panel-box">No tickets in this queue view.</div>`;
+        return;
+      }
+
+      queue.innerHTML = "";
+      sorted.forEach((ticket) => {
+        const card = document.createElement("div");
+        card.className = "ticket-card";
+        card.setAttribute("data-ticket", ticket.id);
+        card.setAttribute("data-status", ticket.status);
+
+        const pillClass = ticket.status.replace(/\s+/g, "-");
+        const priorityLabel = ticket.status === "urgent" ? "P1 Critical" : ticket.status === "needs human" ? "P2 Standard" : "Resolved";
+
+        card.innerHTML = `
+          <div class="ticket-top">
+            <div><strong>#${ticket.id}</strong> • <span style="font-size:0.8rem; color:var(--text-secondary);">${ticket.category} • ${priorityLabel}</span></div>
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+              <span style="font-size:0.75rem; color:var(--text-secondary);">${formatAge(ticket.createdAt)}</span>
+              <span class="status-pill ${pillClass}">${ticket.status}</span>
+            </div>
+          </div>
+          <div class="ticket-q"><strong>Patient:</strong> ${escapeHtml(ticket.question)}</div>
+          ${ticket.staffReply ? `<div class="ticket-q" style="margin-bottom:0.5rem;"><strong>Staff Reply Sent:</strong> ${escapeHtml(ticket.staffReply)}</div>` : ""}
+          <div class="reply-controls">
+            <textarea id="staff-reply" placeholder="Type human response to send directly to patient chat...">${escapeHtml(ticket.staffReply || "")}</textarea>
+            <div class="reply-btn-row">
+              <button type="button" id="staff-send" class="btn-primary">Send Reply to Patient</button>
+              <button type="button" class="btn-secondary close-ticket-btn">Mark Closed</button>
+            </div>
+          </div>
+        `;
+
+        const replyInput = card.querySelector("#staff-reply");
+        const sendBtn = card.querySelector("#staff-send");
+        const closeBtn = card.querySelector(".close-ticket-btn");
+
+        sendBtn.addEventListener("click", () => {
+          const replyText = replyInput.value.trim();
+          if (!replyText) return;
+          ticket.staffReply = replyText;
+          ticket.status = "answered";
+          saveTickets(tickets);
+
+          messages.push({
+            id: "staff-" + Date.now(),
+            sender: "bot",
+            isStaff: true,
+            fromFile: false,
+            text: `Front Desk Update (Ticket #${ticket.id}): ${replyText}`,
+            timestamp: Date.now()
+          });
+          saveMessages(messages);
+          renderMessages();
+        });
+
+        closeBtn.addEventListener("click", () => {
+          ticket.status = "closed";
+          saveTickets(tickets);
+        });
+
+        queue.appendChild(card);
+      });
+    }
+
+    function switchView(view) {
+      const patientView = document.getElementById("patient-view");
+      const staffView = document.getElementById("staff-view");
+      const navPatient = document.getElementById("nav-patient");
+      const navStaff = document.getElementById("nav-staff");
+
+      if (view === "staff") {
+        patientView.classList.add("hidden");
+        staffView.classList.remove("hidden");
+        navStaff.classList.add("active");
+        navPatient.classList.remove("active");
+        document.getElementById("clinic-json-box").value = JSON.stringify(clinicData, null, 2);
+        renderStaffDashboard();
+      } else {
+        staffView.classList.add("hidden");
+        patientView.classList.remove("hidden");
+        navPatient.classList.add("active");
+        navStaff.classList.remove("active");
+        renderMessages();
+      }
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value;
+      input.value = "";
+      handleUserQuestion(val);
+    });
+
+    document.querySelectorAll(".quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        handleUserQuestion(chip.getAttribute("data-q"));
+      });
+    });
+
+    document.getElementById("nav-patient").addEventListener("click", () => {
+      history.replaceState(null, "", window.location.pathname.replace(/\/staff$/, "/") || "/");
+      switchView("patient");
+    });
+
+    document.getElementById("nav-staff").addEventListener("click", () => {
+      window.location.hash = "#/staff";
+      switchView("staff");
+    });
+
+    document.querySelectorAll("[data-staff-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-staff-tab]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.getAttribute("data-staff-tab");
+        document.getElementById("staff-queue-panel").classList.toggle("hidden", tab !== "queue");
+        document.getElementById("staff-data-panel").classList.toggle("hidden", tab !== "data");
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderStaffDashboard();
+      });
+    });
+
+    document.getElementById("save-clinic-json").addEventListener("click", () => {
+      const statusEl = document.getElementById("save-status");
+      try {
+        const parsed = JSON.parse(document.getElementById("clinic-json-box").value);
+        clinicData = parsed;
+        saveClinicData(clinicData);
+        statusEl.textContent = "Saved! Patient chat now uses updated clinic data.";
+      } catch (err) {
+        statusEl.textContent = "Invalid JSON format: " + err.message;
+      }
+    });
+
+    document.getElementById("reset-clinic-json").addEventListener("click", () => {
+      clinicData = cloneData(DEFAULT_CLINIC_DATA);
+      saveClinicData(clinicData);
+      document.getElementById("clinic-json-box").value = JSON.stringify(clinicData, null, 2);
+      document.getElementById("save-status").textContent = "Restored default clinic file.";
+    });
+
+    document.getElementById("clear-demo-tickets").addEventListener("click", () => {
+      tickets = [];
+      saveTickets(tickets);
+    });
+
+    const themeBtn = document.getElementById("theme-toggle");
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle("dark", mode === "dark");
+      themeBtn.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+      localStorage.setItem(STORAGE_KEYS.THEME, mode);
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.CLINIC) {
+        clinicData = loadClinicData();
+        renderClinicSnapshot();
+      } else if (e.key === STORAGE_KEYS.TICKETS) {
+        tickets = loadTickets();
+        renderStaffDashboard();
+      } else if (e.key === STORAGE_KEYS.MESSAGES) {
+        messages = loadMessages();
+        renderMessages();
+      }
+    });
+
+    (function init() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "light";
+      applyTheme(savedTheme);
+      renderClinicSnapshot();
+      renderMessages();
+
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      if (path.endsWith("/staff") || hash.includes("/staff")) {
+        switchView("staff");
+      } else {
+        switchView("patient");
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const autoQuestion = params.get("q");
+      if (autoQuestion && autoQuestion.trim()) {
+        handleUserQuestion(autoQuestion.trim());
+      }
+    })();
+  </script>
+</body>
+</html>
